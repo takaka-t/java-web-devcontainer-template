@@ -1,0 +1,21 @@
+name: java-web-devcontainer-template
+
+services:
+  app:
+    build:
+      context: ./app
+      dockerfile: Dockerfile
+    command: sleep infinity
+    volumes:
+      - ../..:/workspace:cached
+    depends_on:
+      - db
+
+  db:
+    image: postgres:16.14
+    environment:
+      POSTGRES_DB: appdb
+      POSTGRES_USER: appuser
+      POSTGRES_PASSWORD: apppassword
+    volumes:
+      - ./db/init:/docker-entrypoint-initdb.d:ro

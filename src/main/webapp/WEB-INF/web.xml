@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app
+    xmlns="http://xmlns.jcp.org/xml/ns/javaee"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="
+        http://xmlns.jcp.org/xml/ns/javaee
+        http://xmlns.jcp.org/xml/ns/javaee/web-app_4_0.xsd"
+    version="4.0">
+
+    <display-name>Java Web Ant Dev Container Template</display-name>
+
+    <servlet>
+        <servlet-name>homeServlet</servlet-name>
+        <servlet-class>com.example.app.web.HomeServlet</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>homeServlet</servlet-name>
+        <url-pattern>/</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>healthServlet</servlet-name>
+        <servlet-class>com.example.app.web.HealthServlet</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>healthServlet</servlet-name>
+        <url-pattern>/health</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>dbHealthServlet</servlet-name>
+        <servlet-class>com.example.app.web.DbHealthServlet</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>dbHealthServlet</servlet-name>
+        <url-pattern>/db-health</url-pattern>
+    </servlet-mapping>
+
+</web-app>

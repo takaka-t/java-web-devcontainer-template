@@ -1,0 +1,53 @@
+{
+  "name": "${localWorkspaceFolderBasename}",
+  "dockerComposeFile": "./docker/docker-compose.yml",
+  "service": "app",
+  "workspaceFolder": "/workspace",
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "files.eol": "\n",
+        "java.configuration.runtimes": [
+          {
+            "name": "JavaSE-1.8",
+            "path": "/usr/lib/jvm/java-1.8.0-amazon-corretto",
+            "default": true
+          }
+        ],
+        "java.project.sourcePaths": ["src/main/java"],
+        "java.project.outputPath": "build/vscode-classes",
+        "java.project.referencedLibraries": [
+          "lib/**/*.jar",
+          "lib-provided/**/*.jar"
+        ],
+        "java.import.gradle.enabled": false,
+        "java.import.maven.enabled": false,
+        "java.debug.settings.hotCodeReplace": "manual",
+        "launch": {
+          "version": "0.2.0",
+          "configurations": [
+            {
+              "name": "Attach to Tomcat Remote Debug (8000)",
+              "type": "java",
+              "request": "attach",
+              "hostName": "localhost",
+              "port": 8000
+            }
+          ]
+        }
+      },
+      "extensions": [
+        // language ja
+        "MS-CEINTL.vscode-language-pack-ja",
+        // formatter
+        "esbenp.prettier-vscode",
+        // git
+        "mhutchie.git-graph",
+        "donjayamanne.githistory",
+        "eamodio.gitlens",
+        // java
+        "vscjava.vscode-java-pack"
+      ]
+    }
+  }
+}
